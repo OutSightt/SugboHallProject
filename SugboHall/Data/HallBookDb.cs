@@ -363,30 +363,32 @@ public class HallBookDb
     public SubmitReservationResult SubmitReservation(HallBooking b)
     {
         using var conn = Open();
-        using var cmd = new MySqlCommand(@"
-            CALL SubmitReservation(@rid, @hid, @ename, @edate, @stime, @etime, @bid, @msg);
-            SELECT @bid AS booking_id, @msg AS message;", conn);
-        cmd.Parameters.AddWithValue("@rid", b.ResidentId);
-        cmd.Parameters.AddWithValue("@hid", b.HallId);
-        cmd.Parameters.AddWithValue("@ename", b.EventName);
-        cmd.Parameters.AddWithValue("@edate", b.EventDate.ToString("yyyy-MM-dd"));
-        cmd.Parameters.AddWithValue("@stime", b.StartTime.ToString(@"hh\:mm\:ss"));
-        cmd.Parameters.AddWithValue("@etime", b.EndTime.ToString(@"hh\:mm\:ss"));
-        cmd.Parameters.AddWithValue("@bid", 0);
-        cmd.Parameters.AddWithValue("@msg", "");
-
-        using var rdr = cmd.ExecuteReader();
-        // Skip CALL result set, advance to SELECT
-        if (rdr.NextResult() && rdr.Read())
+        // Call the stored procedure directly so MySqlConnector handles the OUT parameters
+        using var cmd = new MySqlCommand("SubmitReservation", conn)
         {
-            return new SubmitReservationResult
-            {
-                BookingId = rdr.IsDBNull(0) ? -1 : rdr.GetInt32(0),
-                Message   = rdr.IsDBNull(1) ? "Unknown error" : rdr.GetString(1)
-            };
-        }
-        // Fallback: try reading from the first result set
-        return new SubmitReservationResult { BookingId = -1, Message = "No response from stored procedure." };
+            CommandType = System.Data.CommandType.StoredProcedure
+        };
+        cmd.Parameters.AddWithValue("p_resident_id", b.ResidentId);
+        cmd.Parameters.AddWithValue("p_hall_id", b.HallId);
+        cmd.Parameters.AddWithValue("p_event_name", b.EventName);
+        cmd.Parameters.AddWithValue("p_event_date", b.EventDate.ToString("yyyy-MM-dd"));
+        cmd.Parameters.AddWithValue("p_start_time", b.StartTime.ToString(@"hh\:mm\:ss"));
+        cmd.Parameters.AddWithValue("p_end_time", b.EndTime.ToString(@"hh\:mm\:ss"));
+
+        var pBookingId = new MySqlParameter("p_booking_id", MySqlDbType.Int32)
+            { Direction = System.Data.ParameterDirection.Output };
+        var pMessage = new MySqlParameter("p_message", MySqlDbType.VarChar, 255)
+            { Direction = System.Data.ParameterDirection.Output };
+        cmd.Parameters.Add(pBookingId);
+        cmd.Parameters.Add(pMessage);
+
+        cmd.ExecuteNonQuery();
+
+        return new SubmitReservationResult
+        {
+            BookingId = pBookingId.Value is null or DBNull ? -1 : Convert.ToInt32(pBookingId.Value),
+            Message   = pMessage.Value is null or DBNull ? "Unknown error" : pMessage.Value.ToString()!
+        };
     }
 
     /// <summary>
