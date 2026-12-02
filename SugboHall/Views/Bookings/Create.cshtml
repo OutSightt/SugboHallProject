@@ -12,24 +12,6 @@
             </div>
         </div>
 
-        <!-- Advanced SQL Challenge Callout Banner -->
-        <div class="card-modern p-3.5 mb-4 border-primary border-opacity-25" style="background: linear-gradient(135deg, #e3f3f6 0%, #f8fafc 100%);">
-            <div class="d-flex align-items-start gap-3">
-                <div class="avatar-circle" style="width: 44px; height: 44px; font-size: 1.25rem; background: linear-gradient(135deg, #1a7f96 0%, #0b5d73 100%); color: #ffffff;">
-                    <i class="bi bi-cpu-fill"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <span class="fw-bold text-dark">Automated Procedural SQL Logic:</span>
-                        <span class="badge bg-primary rounded-pill px-2.5">Phase 2 Requirement</span>
-                    </div>
-                    <ul class="mb-0 small text-muted ps-3" style="line-height: 1.6;">
-                        <li><strong>Stored Function &mdash; <code>CalculateRentalCharge(hall_id, start_time, end_time)</code>:</strong> Executes in real-time as you pick a hall and time range to calculate duration $\times$ rate.</li>
-                        <li><strong>Stored Procedure &mdash; <code>SubmitReservation(...)</code>:</strong> Runs on form submission to validate resident, verify hall status, detect overlapping schedule conflicts, and insert the booking.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
 
         <!-- Booking Form Card -->
         <div class="card-modern p-4 p-md-5">
@@ -100,7 +82,7 @@
                 <!-- Real-Time Interactive Charge Calculator Box -->
                 <div class="calculator-box my-4">
                     <div class="d-inline-flex align-items-center gap-1.5 badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 mb-2">
-                        <i class="bi bi-lightning-charge-fill"></i> Computed via MySQL Stored Function: <code>CalculateRentalCharge</code>
+                        <i class="bi bi-lightning-charge-fill"></i> Estimated rental fee
                     </div>
                     <div class="calculated-fee" id="chargeDisplay">₱0.00</div>
                     <div class="text-muted small mt-1" id="durationDisplay">
@@ -113,7 +95,7 @@
                     <a href="/Bookings" class="btn btn-light px-4">Cancel</a>
                     <button type="submit" class="btn btn-gradient-primary px-4 py-2.5 fw-bold d-flex align-items-center gap-2">
                         <i class="bi bi-send-check-fill"></i>
-                        <span>Submit Reservation (Call Stored Procedure)</span>
+                        <span>Submit Reservation</span>
                     </button>
                 </div>
             </form>

@@ -182,10 +182,10 @@ public class BookingsController : Controller
         var result = _db.SubmitReservation(vm.Booking);
         if (result.Success)
         {
-            TempData["Success"] = $"[Stored Procedure: SubmitReservation] {result.Message}";
+            TempData["Success"] = result.Message;
             return RedirectToAction("Details", new { id = result.BookingId });
         }
-        TempData["Error"] = $"[Stored Procedure Validation] {result.Message}";
+        TempData["Error"] = result.Message;
         vm.Residents = _db.GetResidents();
         vm.Halls = _db.GetHalls(status: "Available");
         return View(vm);

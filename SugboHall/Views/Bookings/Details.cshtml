@@ -38,10 +38,10 @@
                 <div>
                     <span class="badge bg-warning text-dark fw-bold mb-1" style="font-size: 0.7rem;">OFFICIAL RESERVATION</span>
                     <h4 class="fw-extrabold mb-0 text-white">@b.EventName</h4>
-                    <small class="text-white text-opacity-75"><i class="bi bi-clock me-1"></i>Booked on @b.CreatedAt.ToString("MMMM dd, yyyy &bull; hh:mm tt")</small>
+                    <small class="text-white text-opacity-75"><i class="bi bi-clock me-1"></i>Booked on @b.CreatedAt.ToString("MMMM dd, yyyy • hh:mm tt")</small>
                 </div>
                 <div class="text-end">
-                    <span class="badge bg-white bg-opacity-20 text-white border border-white border-opacity-25 px-3 py-1.5 fs-6">
+                    <span class="badge bg-white bg-opacity-25 text-white border border-white border-opacity-25 px-3 py-1.5 fs-6">
                         #@b.BookingId
                     </span>
                 </div>
@@ -86,7 +86,7 @@
                         <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background-color: #ecfdf5; border: 1px solid #a7f3d0;">
                             <div>
                                 <small class="text-uppercase fw-bold text-success" style="font-size: 0.75rem;">Total Computed Rental Charge</small>
-                                <div class="text-muted small">Computed via Stored Function: <code>CalculateRentalCharge</code></div>
+                                <div class="text-muted small">Hours &times; the venue&rsquo;s hourly rate</div>
                             </div>
                             <div class="text-end">
                                 <div class="calculated-fee" style="font-size: 2.25rem;">₱@b.TotalCharge.ToString("N2")</div>
@@ -98,7 +98,7 @@
                 <!-- Status Action Transition Buttons -->
                 <div class="mt-4 pt-3 border-top">
                     <small class="text-muted text-uppercase fw-bold d-block mb-2" style="font-size: 0.75rem;">
-                        <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Workflow Actions (Activates MySQL Trigger: <code>trg_booking_status_audit</code>)
+                        <i class="bi bi-lightning-charge-fill text-warning me-1"></i> Workflow Actions
                     </small>
 
                     <div class="d-flex flex-wrap gap-2">
@@ -165,7 +165,7 @@
             </div>
 
             <p class="text-muted small mb-4">
-                These log records are inserted <strong>automatically by the MySQL Trigger</strong> (<code>trg_booking_status_audit</code>) whenever status changes occur.
+                Every status change of this booking is recorded here automatically.
             </p>
 
             @if (Model.Audits.Any())
@@ -179,7 +179,7 @@
                             <div class="p-3 bg-light rounded-3">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <span class="fw-bold text-dark">@a.Action</span>
-                                    <small class="text-muted">@a.AuditTimestamp.ToString("MMM dd &bull; hh:mm tt")</small>
+                                    <small class="text-muted">@a.AuditTimestamp.ToString("MMM dd • hh:mm tt")</small>
                                 </div>
                                 <div class="mb-2">
                                     <span class="badge bg-secondary-subtle text-dark border me-1">@a.OldStatus</span>
@@ -197,7 +197,7 @@
                 <div class="text-center py-5 text-muted">
                     <i class="bi bi-journal-x display-6 d-block mb-2 text-secondary"></i>
                     <div class="fw-semibold">No audit logs recorded yet</div>
-                    <small>Change the status of this booking above to activate the MySQL Trigger!</small>
+                    <small>Change the status of this booking above to see its history here.</small>
                 </div>
             }
         </div>

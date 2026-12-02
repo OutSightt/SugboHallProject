@@ -431,7 +431,7 @@ public class HallBookDb
             cmd.Parameters.AddWithValue("@st", newStatus);
             cmd.Parameters.AddWithValue("@id", bookingId);
             cmd.ExecuteNonQuery();
-            return (true, $"Booking #{bookingId} marked as {newStatus}. (Audit logged by trigger)");
+            return (true, $"Booking #{bookingId} marked as {newStatus}.");
         }
         catch (Exception ex)
         {
